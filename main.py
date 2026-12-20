@@ -21,12 +21,12 @@ def main() -> None:
     assert len(ENTRY.encode("utf-8")) <= MAX_LEN, "entry too long in bytes"
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-        os.makedirs(out_dir, exist_ok=True)
-        tmp_path = os.path.join(out_dir, "entry.txt.tmp")
-        final_path = os.path.join(out_dir, "entry.txt")
-        with open(tmp_path, "w", encoding="utf-8") as fh:
-            fh.write(ENTRY + "\n")
-        os.replace(tmp_path, final_path)
+    os.makedirs(out_dir, exist_ok=True)
+    tmp_path = os.path.join(out_dir, "entry.txt.tmp")
+    final_path = os.path.join(out_dir, "entry.txt")
+    with open(tmp_path, "w", encoding="utf-8") as fh:
+        fh.write(ENTRY + "\n")
+    os.replace(tmp_path, final_path)
 
     print(ENTRY)
 
